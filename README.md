@@ -52,6 +52,15 @@ schema.sql            database tables — import once, don't upload
 ## Updating later
 When you change `app.js` or `app.css`, bump `?v=1` to `?v=2` in `index.html` so phones load the new version.
 
+## Odds tab
+The Odds tab shows Abaxly's poker odds calculators (Hold'em, PLO, PLO5, PLO8, Big O) in a sandboxed frame from
+`https://abaxly.com/embed/<game>/`. The app passes its own colours in the frame's address so the calculator matches.
+- `.htaccess` allows frames from `https://abaxly.com` only (`frame-src` in the Content-Security-Policy).
+- Abaxly allows its `/embed/` pages to be framed only by pkrtrckr.com and btcpkr.com (Abaxly's `tools/package.py`).
+- The frame can't read anything in the app. It sends two kinds of message, accepted only from that frame:
+  its height, and "the user is active" (so using a calculator doesn't trigger the 15-minute sign-out).
+- The calculators need a connection; offline, the tab says so.
+
 ## Admin dashboard
 `https://pkrtrckr.com/admin.html` shows sign-ups, daily active users, sessions logged and a user list.
 It only sees names, dates and counts — session contents are encrypted and unreadable on the server.

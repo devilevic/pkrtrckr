@@ -511,8 +511,62 @@ function go(view) {
   if (view === 'list') renderList();
   if (view === 'stats') renderStats();
   if (view === 'add') renderRecent();
+  if (view === 'odds') renderOdds();
   window.scrollTo(0, 0);
 }
+
+/* ================= odds =================
+ * The calculators come from abaxly.com in a sandboxed frame. The frame is a different site, so the
+ * browser keeps it apart from this page: it can't read the decrypted data, the key or the login.
+ * We only accept two kinds of message, and only from that frame: its height, and "the user is active". */
+const ODDS_ORIGIN = 'https://abaxly.com';
+const ODDS_GAMES = ['poker-odds', 'plo-odds', 'plo5-odds', 'plo8-odds', 'plo58-odds'];
+function oddsGame() { return ODDS_GAMES.includes(S.prefs.oddsGame) ? S.prefs.oddsGame : 'poker-odds'; }
+function oddsSrc(game) {
+  // Pass this app's colours so the calculator matches it (light or dark, whichever is showing).
+  const cs = getComputedStyle(document.documentElement);
+  const q = new URLSearchParams({ theme: cs.colorScheme.includes('light') ? 'light' : 'dark' });
+  const vars = { accent: '--accent', ink: '--accent-ink', surface: '--surface', surface2: '--surface-2', line: '--line', text: '--text', text2: '--text-2', muted: '--muted' };
+  for (const [k, v] of Object.entries(vars)) {
+    const hex = cs.getPropertyValue(v).trim().replace('#', '');
+    if (/^[0-9a-f]{6}$/i.test(hex)) q.set(k, hex);
+  }
+  return `${ODDS_ORIGIN}/embed/${game}/?${q}`;
+}
+function renderOdds(force) {
+  const game = oddsGame(), box = $('#oddsFrame');
+  $$('#oddsGames button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.game === game)));
+  const offline = navigator.onLine === false;
+  $('#oddsOffline').hidden = !offline;
+  let f = box.querySelector('iframe');
+  const src = oddsSrc(game);
+  if (f && f.dataset.src === src && !force) return;
+  if (offline && !f) return;
+  box.textContent = '';
+  f = document.createElement('iframe');
+  f.title = 'Poker odds calculator';
+  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+  f.referrerPolicy = 'no-referrer';
+  f.dataset.src = src;
+  f.src = src;
+  box.appendChild(f);
+}
+function setOddsGame(game) {
+  if (!ODDS_GAMES.includes(game) || game === oddsGame()) return;
+  S.prefs.oddsGame = game; savePrefs(true);
+  renderOdds();
+}
+window.addEventListener('message', e => {
+  if (e.origin !== ODDS_ORIGIN || !e.data || typeof e.data !== 'object') return;
+  const f = $('#oddsFrame iframe');
+  if (!f || e.source !== f.contentWindow) return;
+  if (e.data.type === 'abaxly:height') {
+    const h = Math.round(Number(e.data.height));
+    if (h > 100 && h < 6000) f.style.height = h + 'px';
+  } else if (e.data.type === 'abaxly:active' && S.key) {
+    activity.at = Date.now(); activity();
+  }
+});
 
 /* ================= entry form ================= */
 function setType(t) {
@@ -1226,6 +1280,11 @@ function init() {
   });
   window.addEventListener('online', () => { if (S.key) api('ping').catch(() => {}); });
   window.addEventListener('offline', () => setOnline(false));
+  $$('#oddsGames button').forEach(b => b.addEventListener('click', () => setOddsGame(b.dataset.game)));
+  window.addEventListener('online', () => { if (S.view === 'odds') renderOdds(); });
+  window.addEventListener('offline', () => { if (S.view === 'odds') renderOdds(); });
+  // Phone switched between light and dark: reload the calculator in the matching colours.
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.view === 'odds') renderOdds(); });
   // The 'online' event isn't reliable everywhere, so also check every 15 s while there's something to do.
   setInterval(() => {
     if (!S.key || flushing) return;

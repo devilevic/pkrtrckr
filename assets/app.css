@@ -194,7 +194,7 @@ details.more .field { margin-top: 12px; }
 .view-title { font-size: 24px; letter-spacing: -.02em; margin: 6px 0 16px; }
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
@@ -469,3 +469,8 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 @media (max-width: 370px) {
   .grid3 .check small, .grade-box .gb-k small { display: none; }
 }
+
+/* ---------- odds (calculators embedded from abaxly.com) ---------- */
+.odds-seg button { font-size: 14px; padding: 0 4px; white-space: nowrap; }
+.odds-frame iframe { display: block; width: 100%; height: 640px; border: 0; background: transparent; }
+.odds-frame:empty { display: none; }

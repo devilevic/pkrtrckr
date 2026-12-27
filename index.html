@@ -16,8 +16,8 @@
 <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/app.css?v=8">
-<script src="assets/app.js?v=8" defer></script>
+<link rel="stylesheet" href="assets/app.css?v=9">
+<script src="assets/app.js?v=9" defer></script>
 </head>
 <body>
 
@@ -225,6 +225,20 @@
     <div id="statsBody"></div>
   </section>
 
+  <!-- ODDS (calculators embedded from abaxly.com) -->
+  <section class="view" id="view-odds" data-view="odds" hidden>
+    <h2 class="view-title">Odds</h2>
+    <div class="seg odds-seg" role="radiogroup" aria-label="Game" id="oddsGames">
+      <button type="button" role="radio" data-game="poker-odds" aria-checked="true">Hold'em</button>
+      <button type="button" role="radio" data-game="plo-odds" aria-checked="false">PLO</button>
+      <button type="button" role="radio" data-game="plo5-odds" aria-checked="false">PLO5</button>
+      <button type="button" role="radio" data-game="plo8-odds" aria-checked="false">PLO8</button>
+      <button type="button" role="radio" data-game="plo58-odds" aria-checked="false">Big O</button>
+    </div>
+    <p class="note warn" id="oddsOffline" hidden>The odds calculators need an internet connection.</p>
+    <div class="odds-frame" id="oddsFrame"></div>
+  </section>
+
   <nav class="tabs" aria-label="Main">
     <button data-go="add" aria-current="page">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
@@ -237,6 +251,10 @@
     <button data-go="stats">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V11M12 16V6M17 16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
       <span>Stats</span>
+    </button>
+    <button data-go="odds">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="3.5" width="11" height="15" rx="2"/><path d="M5 7.5v10.5a2.5 2.5 0 0 0 2.5 2.5H14"/></g><path d="M13.5 7.8c-1.5 1.2-2.6 2.2-2.6 3.3a1.3 1.3 0 0 0 2.4.8 1.3 1.3 0 0 0 2.4-.8c0-1.1-1.1-2.1-2.2-3.3zM13.5 12.2l-.7 2.1h1.4z" fill="currentColor"/></svg>
+      <span>Odds</span>
     </button>
   </nav>
 </div>
