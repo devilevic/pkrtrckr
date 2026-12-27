@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poker Odds Calculator — Hold'em, PLO, PLO5, PLO8 &amp; Big O | pkrtrckr</title>
+<meta name="description" content="Free poker odds calculator for Texas Hold'em and Omaha: PLO, 5-card PLO, PLO8 and Big O. Pick the cards and see each player's chance of winning. No sign-up needed.">
+<link rel="canonical" href="https://pkrtrckr.com/odds/">
+<meta name="theme-color" content="#11151a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poker Odds Calculator — Hold'em & Omaha | pkrtrckr">
+<meta property="og:description" content="Free equity calculator for Hold'em, PLO, PLO5, PLO8 and Big O. No sign-up needed.">
+<meta property="og:url" content="https://pkrtrckr.com/odds/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/app.css?v=10">
+<script src="../assets/odds.js?v=10" defer></script>
+</head>
+<body>
+<div class="public">
+  <header class="top">
+    <a class="brand sm" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>pkrtrckr</span></a>
+    <a class="btn sm ghost" href="../">Sign in</a>
+  </header>
+
+  <main>
+    <h1 class="view-title">Poker odds calculator</h1>
+    <p class="public-intro">Pick the cards and see each player's chance of winning, for Texas Hold'em and four kinds of Omaha. Free, no sign-up needed.</p>
+
+    <div class="seg odds-seg" role="radiogroup" aria-label="Game" id="oddsGames">
+      <button type="button" role="radio" data-game="poker-odds" aria-checked="true">Hold'em</button>
+      <button type="button" role="radio" data-game="plo-odds" aria-checked="false">PLO</button>
+      <button type="button" role="radio" data-game="plo5-odds" aria-checked="false">PLO5</button>
+      <button type="button" role="radio" data-game="plo8-odds" aria-checked="false">PLO8</button>
+      <button type="button" role="radio" data-game="plo58-odds" aria-checked="false">Big O</button>
+    </div>
+    <p class="note warn" id="oddsOffline" hidden>The odds calculators need an internet connection.</p>
+    <noscript><p class="note warn">The calculator needs JavaScript. You can also use it on <a href="https://abaxly.com/poker-odds/">Abaxly</a>.</p></noscript>
+    <div class="odds-frame" id="oddsFrame"></div>
+    <p class="public-credit">Odds calculators by <a href="https://abaxly.com/poker-odds/">Abaxly</a>, free and ad-free.</p>
+
+    <section class="pitch">
+      <h2>Track your poker results, privately</h2>
+      <p>pkrtrckr logs your cash games and tournaments in seconds and shows your hourly rate, win rate and trends. Everything is encrypted on your device before it's saved: not even we can read it. No email needed.</p>
+      <a class="btn primary block" href="../#signup">Create a free account</a>
+      <p class="fine">Already have one? <a href="../">Sign in</a></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1299,6 +1299,7 @@ function init() {
   if (!S.name) setAuthMode('signup');
   lock('');
   if (!S.name) setAuthMode('signup');
+  if (location.hash === '#signup') { setAuthMode('signup'); history.replaceState(null, '', location.pathname + location.search); }
 }
 document.addEventListener('DOMContentLoaded', init);
 })();

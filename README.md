@@ -61,6 +61,10 @@ The Odds tab shows Abaxly's poker odds calculators (Hold'em, PLO, PLO5, PLO8, Bi
   its height, and "the user is active" (so using a calculator doesn't trigger the 15-minute sign-out).
 - The calculators need a connection; offline, the tab says so.
 
+The same calculators are on a public page, `/odds/` (`odds/index.html`, `assets/odds.js`), linked from the
+sign-in screen, so visitors can use them without an account. Its "Create a free account" button opens
+`/#signup`, which shows the sign-up form. `robots.txt` and `sitemap.xml` point search engines to it.
+
 ## Admin dashboard
 `https://pkrtrckr.com/admin.html` shows sign-ups, daily active users, sessions logged and a user list.
 It only sees names, dates and counts — session contents are encrypted and unreadable on the server.
